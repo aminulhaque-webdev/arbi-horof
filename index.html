@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>২৯টি আরবি হরফ — শব্দের শুরু, মাঝে ও শেষের রূপ</title>
+
+  <!-- গুগল ফন্ট: Noto Sans Bengali (বাংলা UI) + Scheherazade New (আরবি হরফ) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Scheherazade+New:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       ১. সিএসএস ভেরিয়েবল ও থিম টোকেন
+       ========================================================================== */
+    :root {
+      --bg-body: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #f1f5f9;
+      --bg-glass: rgba(255, 255, 255, 0.92);
+      --border-color: #e2e8f0;
+      --border-subtle: #f1f5f9;
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --emerald-primary: #059669;
+      --emerald-dark: #047857;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --emerald-text: #065f46;
+
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --amber-text: #92400e;
+
+      --sky-bg: #f0f9ff;
+      --sky-border: #bae6fd;
+      --sky-text: #075985;
+
+      --indigo-bg: #eef2ff;
+      --indigo-border: #c7d2fe;
+      --indigo-text: #3730a3;
+
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+
+      --font-ui: 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-arabic: 'Scheherazade New', serif;
+      --arabic-size: 38px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 22px;
+    }
+
+    /* ডার্ক মোড ভেরিয়েবল */
+    html.dark {
+      --bg-body: #090d16;
+      --bg-surface: #111827;
+      --bg-surface-alt: #1e293b;
+      --bg-glass: rgba(17, 24, 39, 0.92);
+      --border-color: #1f2937;
+      --border-subtle: #1e293b;
+
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --emerald-primary: #10b981;
+      --emerald-dark: #059669;
+      --emerald-bg: rgba(6, 78, 59, 0.35);
+      --emerald-border: rgba(16, 185, 129, 0.35);
+      --emerald-text: #6ee7b7;
+
+      --amber-bg: rgba(120, 53, 15, 0.35);
+      --amber-border: rgba(245, 158, 11, 0.35);
+      --amber-text: #fcd34d;
+
+      --sky-bg: rgba(12, 74, 110, 0.35);
+      --sky-border: rgba(56, 189, 248, 0.35);
+      --sky-text: #7dd3fc;
+
+      --indigo-bg: rgba(49, 46, 129, 0.38);
+      --indigo-border: rgba(129, 140, 248, 0.35);
+      --indigo-text: #a5b4fc;
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    /* ==========================================================================
+       ২. রিসেট ও বেস টাইপোগ্রাফি
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-ui);
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .arabic-text {
+      font-family: var(--font-arabic);
+      line-height: 1.85;
+      font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+      direction: rtl;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* ==========================================================================
+       ৩. স্টিকি হেডার
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #059669, #064e3b);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-arabic);
+      font-size: 1.55rem;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .badge-qaida {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.16rem 0.65rem;
+      border-radius: 999px;
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1px solid var(--amber-border);
+    }
+
+    .brand-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .nav-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.55rem 0.85rem;
+      border-radius: var(--radius-md);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .nav-link-btn:hover {
+      background: var(--bg-surface-alt);
+    }
+
+    .theme-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface-alt);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .theme-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       ৪. হিরো ও যুক্ত হওয়ার মূল নিয়মাবলি
+       ========================================================================== */
+    .hero-section {
+      padding: 2.25rem 0 2.5rem;
+      border-bottom: 1px solid var(--border-color);
+      background-image: radial-gradient(rgba(5, 150, 105, 0.09) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+
+    .hero-intro {
+      max-width: 820px;
+      margin-bottom: 1.75rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--emerald-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald-primary);
+    }
+
+    .hero-title {
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero-desc {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.15rem;
+    }
+
+    .rule-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .rule-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .rule-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.24rem 0.65rem;
+      border-radius: 8px;
+    }
+
+    .pill-amber { background: var(--amber-bg); color: var(--amber-text); border: 1px solid var(--amber-border); }
+    .pill-emerald { background: var(--emerald-bg); color: var(--emerald-text); border: 1px solid var(--emerald-border); }
+    .pill-indigo { background: var(--indigo-bg); color: var(--indigo-text); border: 1px solid var(--indigo-border); }
+
+    .rule-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .rule-card h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .rule-card p {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 0.9rem;
+    }
+
+    .rule-demo-box {
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      direction: rtl;
+    }
+
+    .demo-chip {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 0.2rem 0.65rem;
+      text-align: center;
+      min-width: 44px;
+    }
+
+    .demo-chip .ar {
+      font-family: var(--font-arabic);
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1.5;
+      display: block;
+    }
+
+    .demo-chip .lbl {
+      font-family: var(--font-ui);
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      direction: ltr;
+      display: block;
+      margin-top: -2px;
+    }
+
+    /* ==========================================================================
+       ৫. কন্ট্রোল টুলবার
+       ========================================================================== */
+    .main-content {
+      flex: 1;
+      padding: 1.75rem 0 3rem;
+    }
+
+    .toolbar-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.25rem;
+    }
+
+    .toolbar-row-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .search-wrapper {
+      position: relative;
+      flex: 1 1 280px;
+      max-width: 440px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.65rem 0.9rem 0.65rem 2.45rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface-alt);
+      color: var(--text-primary);
+      font-family: var(--font-ui);
+      font-size: 0.86rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--emerald-primary);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.16);
+    }
+
+    .font-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .font-badge-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--emerald-text);
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      padding: 0.35rem 0.75rem;
+      border-radius: 10px;
+    }
+
+    .slider-box {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-color);
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--radius-md);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 110px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border-color);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--emerald-primary);
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+    }
+
+    .size-readout {
+      font-weight: 700;
+      color: var(--emerald-primary);
+      min-width: 44px;
+      text-align: right;
+    }
+
+    .toolbar-row-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding-top: 0.95rem;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .filter-btn {
+      padding: 0.5rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface-alt);
+      color: var(--text-secondary);
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--emerald-primary);
+      color: var(--text-primary);
+    }
+
+    .filter-btn.active {
+      background: var(--emerald-primary);
+      border-color: var(--emerald-primary);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.25);
+    }
+
+    .view-switcher {
+      display: inline-flex;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-color);
+      padding: 0.25rem;
+      border-radius: var(--radius-md);
+    }
+
+    .view-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .view-btn.active {
+      background: var(--bg-surface);
+      color: var(--emerald-primary);
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* স্ট্যাটাস বার */
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      padding: 0 0.2rem;
+    }
+
+    .results-text {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .rtl-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--emerald-text);
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      padding: 0.28rem 0.7rem;
+      border-radius: 8px;
+    }
+
+    /* ==========================================================================
+       ৬. হরফ কার্ড গ্রিড ভিউ (ডান থেকে বামে প্রবাহ)
+       ========================================================================== */
+    .horof-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 1.15rem;
+      direction: rtl;
+    }
+
+    .letter-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.05rem;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      direction: ltr;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .letter-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--emerald-primary);
+    }
+
+    .letter-card.non-connecting:hover {
+      border-color: #f59e0b;
+    }
+
+    .letter-card.hamza-card:hover {
+      border-color: #6366f1;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .letter-id-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .letter-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg-surface-alt);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .letter-card:hover .letter-num {
+      background: var(--emerald-primary);
+      color: #ffffff;
+    }
+
+    .letter-name {
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .connect-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 0.45rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .connect-yes { background: var(--emerald-bg); color: var(--emerald-text); border: 1px solid var(--emerald-border); }
+    .connect-yes .badge-dot { background: #10b981; }
+
+    .connect-no { background: var(--amber-bg); color: var(--amber-text); border: 1px solid var(--amber-border); }
+    .connect-no .badge-dot { background: #f59e0b; }
+
+    .connect-carrier { background: var(--indigo-bg); color: var(--indigo-text); border: 1px solid var(--indigo-border); }
+    .connect-carrier .badge-dot { background: #6366f1; }
+
+    .standalone-box {
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.25rem 0.75rem;
+      text-align: center;
+      min-width: 68px;
+    }
+
+    .standalone-glyph {
+      font-family: var(--font-arabic);
+      font-size: var(--arabic-size);
+      font-weight: 700;
+      line-height: 1.55;
+      direction: rtl;
+    }
+
+    .standalone-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: -4px;
+      padding-bottom: 2px;
+    }
+
+    .positions-section {
+      padding-top: 0.85rem;
+    }
+
+    .positions-labels {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      text-align: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+      gap: 0.25rem;
+    }
+
+    .positions-labels .start-lbl {
+      color: var(--emerald-primary);
+    }
+
+    .positions-boxes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem;
+      direction: rtl;
+      text-align: center;
+    }
+
+    .pos-cell {
+      border-radius: var(--radius-md);
+      padding: 0.35rem 0.2rem;
+      font-family: var(--font-arabic);
+      font-size: var(--arabic-size);
+      font-weight: 700;
+      line-height: 1.65;
+    }
+
+    .pos-cell.hamza-small {
+      font-size: calc(var(--arabic-size) * 0.66);
+    }
+
+    .pos-start {
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald-text);
+    }
+
+    .pos-middle {
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+    }
+
+    .pos-end {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
+    }
+
+    .card-footer {
+      margin-top: 0.85rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .sample-preview {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .sample-ar {
+      font-family: var(--font-arabic);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      direction: rtl;
+    }
+
+    .inspect-link {
+      font-weight: 700;
+      color: var(--emerald-primary);
+    }
+
+    /* ==========================================================================
+       ৭. সম্পূর্ণ রেফারেন্স টেবিল ভিউ
+       ========================================================================== */
+    .table-wrapper {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow-x: auto;
+    }
+
+    .horof-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .horof-table th {
+      background: var(--bg-surface-alt);
+      padding: 0.85rem 1rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border-color);
+      white-space: nowrap;
+    }
+
+    .horof-table td {
+      padding: 0.65rem 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: middle;
+      font-size: 0.88rem;
+    }
+
+    .horof-table tbody tr {
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .horof-table tbody tr:hover {
+      background: var(--bg-surface-alt);
+    }
+
+    .td-center { text-align: center; }
+    .td-right { text-align: right; }
+
+    .table-glyph {
+      font-family: var(--font-arabic);
+      font-size: calc(var(--arabic-size) * 0.88);
+      font-weight: 700;
+      direction: rtl;
+      line-height: 1.6;
+    }
+
+    .table-glyph.hamza-small {
+      font-size: calc(var(--arabic-size) * 0.62);
+    }
+
+    .col-start-tint { background: rgba(16, 185, 129, 0.05); color: var(--emerald-text); }
+    .col-end-tint { background: rgba(245, 158, 11, 0.05); color: var(--amber-text); }
+
+    .table-inspect-btn {
+      padding: 0.38rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface-alt);
+      color: var(--text-primary);
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .horof-table tbody tr:hover .table-inspect-btn {
+      background: var(--emerald-primary);
+      border-color: var(--emerald-primary);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       ৮. খালি অবস্থা ও মডাল
+       ========================================================================== */
+    .hidden {
+      display: none !important;
+    }
+
+    .empty-state {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 3.5rem 1.5rem;
+      text-align: center;
+    }
+
+    .empty-state h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .empty-state p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .btn-primary {
+      padding: 0.6rem 1.15rem;
+      border-radius: 10px;
+      border: none;
+      background: var(--emerald-primary);
+      color: #ffffff;
+      font-family: var(--font-ui);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(9, 13, 22, 0.65);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-dialog {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      width: 100%;
+      max-width: 600px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      animation: modalPop 0.2s ease-out;
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-header {
+      padding: 1.1rem 1.4rem;
+      background: var(--bg-surface-alt);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .modal-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--emerald-primary);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .modal-subtitle {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--emerald-primary);
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-body {
+      padding: 1.35rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .modal-section-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.55rem;
+    }
+
+    .modal-forms-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.6rem;
+      text-align: center;
+    }
+
+    .modal-form-box {
+      padding: 0.65rem 0.35rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface-alt);
+    }
+
+    .modal-form-box.f-start { background: var(--emerald-bg); border-color: var(--emerald-border); color: var(--emerald-text); }
+    .modal-form-box.f-mid { background: var(--sky-bg); border-color: var(--sky-border); color: var(--sky-text); }
+    .modal-form-box.f-end { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber-text); }
+
+    .modal-form-glyph {
+      font-family: var(--font-arabic);
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1.6;
+      direction: rtl;
+    }
+
+    .modal-form-glyph.hamza-small {
+      font-size: 1.45rem;
+    }
+
+    .modal-form-caption {
+      font-size: 0.72rem;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+
+    .word-examples-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .word-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-color);
+    }
+
+    .word-pos-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--emerald-primary);
+      display: block;
+    }
+
+    .word-translit {
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .word-meaning {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .word-arabic {
+      font-family: var(--font-arabic);
+      font-size: 2.15rem;
+      font-weight: 700;
+      direction: rtl;
+      line-height: 1.55;
+    }
+
+    .modal-note {
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-alt);
+      border-left: 3px solid var(--emerald-primary);
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* ==========================================================================
+       ৯. ফুটার ও রেসপন্সিভ ব্রেকপয়েন্ট
+       ========================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      padding: 1.25rem 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .rules-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav-link-btn {
+        display: none;
+      }
+      .modal-forms-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================================================================
+       হেডার
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-logo" dir="rtl" aria-hidden="true">ا ب ت</div>
+        <div>
+          <h1 class="brand-title">
+            ২৯টি আরবি হরফ
+            <span class="badge-qaida">কায়দা সংস্করণ</span>
+          </h1>
+          <p class="brand-subtitle">একক, শব্দের শুরুতে, মাঝে ও শেষে হরফের আকৃতি</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a href="#joining-rules" class="nav-link-btn">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          যুক্ত হওয়ার নিয়ম
+        </a>
+        <button id="themeToggle" class="theme-btn" aria-label="হালকা বা গাঢ় থিম পরিবর্তন" title="থিম পরিবর্তন">
+          <svg id="sunIcon" class="hidden" width="20" height="20" fill="none" stroke="#fbbf24" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg id="moonIcon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       হিরো ও যুক্ত হওয়ার মূল নিয়মাবলি
+       ====================================================================== -->
+  <section id="joining-rules" class="hero-section">
+    <div class="container">
+      <div class="hero-intro">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          ডান থেকে বামে আরবি লিপির গঠন
+        </div>
+        <h2 class="hero-title">শব্দে ২৯টি আরবি হরফের আকৃতি কীভাবে পরিবর্তিত হয়</h2>
+        <p class="hero-desc">
+          আরবি লেখা হয় <strong>ডান থেকে বামে</strong> এবং শব্দের <strong>শুরুতে</strong>, <strong>মাঝে</strong> ও <strong>শেষে</strong> অবস্থানের ওপর ভিত্তি করে অধিকাংশ হরফের রূপ বদলায়। কায়দার প্রচলিত নিয়ম অনুযায়ী ২৮টি মৌলিক হরফের সাথে <strong>হামজা (<span class="arabic-text" style="font-size: 1.35rem;">ء</span>)</strong> যুক্ত হয়ে মোট <strong>২৯টি হরফ</strong> গণনা করা হয়।
+        </p>
+      </div>
+
+      <div class="rules-grid">
+        <!-- নিয়ম ১: ৬টি নন-কানেক্টিং হরফ -->
+        <article class="rule-card">
+          <div>
+            <div class="rule-card-top">
+              <span class="rule-pill pill-amber">নিয়ম ১ &bull; ৬টি বিশেষ হরফ</span>
+              <span class="rule-tag">শুধু ডানে যুক্ত হয়</span>
+            </div>
+            <h3>৬টি নন-কানেক্টিং হরফ</h3>
+            <p>এই <strong>৬টি হরফ</strong> আগের (ডানের) হরফের সাথে যুক্ত হতে পারে, কিন্তু পরের (বামের) হরফের সাথে <strong>কখনো যুক্ত হয় না</strong>:</p>
+          </div>
+          <div class="rule-demo-box">
+            <div class="demo-chip"><span class="ar">ا</span><span class="lbl">আলিফ</span></div>
+            <div class="demo-chip"><span class="ar">د</span><span class="lbl">দাল</span></div>
+            <div class="demo-chip"><span class="ar">ذ</span><span class="lbl">যাল</span></div>
+            <div class="demo-chip"><span class="ar">ر</span><span class="lbl">রা</span></div>
+            <div class="demo-chip"><span class="ar">ز</span><span class="lbl">যা</span></div>
+            <div class="demo-chip"><span class="ar">و</span><span class="lbl">ওয়াও</span></div>
+          </div>
+        </article>
+
+        <!-- নিয়ম ২: নোকতার অবস্থান -->
+        <article class="rule-card">
+          <div>
+            <div class="rule-card-top">
+              <span class="rule-pill pill-emerald">নিয়ম ২ &bull; নোকতার অবস্থান</span>
+              <span class="rule-tag">আকৃতির পরিবর্তন</span>
+            </div>
+            <h3>নোকতার অবস্থান অপরিবর্তিত থাকে</h3>
+            <p>শুরু ও মাঝের অবস্থানে হরফের মূল পেয়ালা বা বাঁক সংক্ষিপ্ত হলেও নোকতাগুলো নিজ নিজ স্থানে (উপরে বা নিচে) ঠিক থাকে:</p>
+          </div>
+          <div class="rule-demo-box">
+            <div class="demo-chip"><span class="ar">بـ</span><span class="lbl">শুরু</span></div>
+            <div class="demo-chip"><span class="ar">ـبـ</span><span class="lbl">মাঝ</span></div>
+            <div class="demo-chip"><span class="ar">ـب</span><span class="lbl">শেষ</span></div>
+          </div>
+        </article>
+
+        <!-- নিয়ম ৩: হামজার বাহক -->
+        <article class="rule-card">
+          <div>
+            <div class="rule-card-top">
+              <span class="rule-pill pill-indigo">নিয়ম ৩ &bull; হামজার বাহক</span>
+              <span class="rule-tag">হরফ #২৮</span>
+            </div>
+            <h3>হামজা (<span class="arabic-text" style="font-size: 1.35rem;">ء</span>) ও তার বাহক</h3>
+            <p>হামজা কখনো স্বাধীনভাবে বসে, আবার হরকত অনুযায়ী আলিফ, ওয়াও বা নোকতাবিহীন ইয়ার ওপর ভর করে বসে:</p>
+          </div>
+          <div class="rule-demo-box">
+            <div class="demo-chip"><span class="ar">ء</span><span class="lbl">একক</span></div>
+            <div class="demo-chip"><span class="ar">أ / إ</span><span class="lbl">আলিফ</span></div>
+            <div class="demo-chip"><span class="ar">ـؤـ</span><span class="lbl">ওয়াও</span></div>
+            <div class="demo-chip"><span class="ar">ـئـ</span><span class="lbl">ইয়া</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       মূল ইন্টারেক্টিভ এক্সপ্লোরার
+       ====================================================================== -->
+  <main class="main-content">
+    <div class="container">
+      <!-- কন্ট্রোল টুলবার -->
+      <div class="toolbar-card">
+        <div class="toolbar-row-top">
+          <!-- সার্চ বক্স -->
+          <div class="search-wrapper">
+            <svg class="search-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="searchInput" class="search-input" placeholder="বাংলা হরফের নাম, আরবি হরফ বা নম্বর দিয়ে খুঁজুন (যেমন: বা, জিম, ২৮)..." />
+          </div>
+
+          <!-- ফন্ট তথ্য ও সাইজ স্লাইডার -->
+          <div class="font-controls">
+            <span class="font-badge-label">ফন্ট: Scheherazade New</span>
+            <div class="slider-box">
+              <span>হরফের আকার</span>
+              <input type="range" id="fontSizeSlider" min="28" max="52" value="38" aria-label="আরবি হরফের আকার" />
+              <span id="fontSizeValue" class="size-readout">৩৮px</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbar-row-bottom">
+          <!-- ফিল্টার বাটন -->
+          <div class="filter-group" role="group" aria-label="আরবি হরফ ফিল্টার">
+            <button class="filter-btn active" data-filter="all">সব ২৯টি হরফ</button>
+            <button class="filter-btn" data-filter="connecting">যুক্ত হওয়া হরফ (২২)</button>
+            <button class="filter-btn" data-filter="non-connecting">পরবর্তী হরফে যুক্ত হয় না (৬)</button>
+            <button class="filter-btn" data-filter="hamza">হামজা (১)</button>
+          </div>
+
+          <!-- কার্ড ভিউ / সম্পূর্ণ টেবিল সুইচার -->
+          <div class="view-switcher">
+            <button id="gridViewBtn" class="view-btn active">
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              কার্ড ভিউ
+            </button>
+            <button id="tableViewBtn" class="view-btn">
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 10h18M3 14h18M9 4v16M4 4h16a1 1 0 011 1v14a1 1 0 01-1 1H4a1 1 0 01-1-1V5a1 1 0 011-1z"/></svg>
+              সম্পূর্ণ টেবিল
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- স্ট্যাটাস বার -->
+      <div class="status-bar">
+        <span id="resultsCount" class="results-text">মোট ২৯টি আরবি হরফের সবগুলো দেখানো হচ্ছে</span>
+        <span class="rtl-pill">ডান থেকে বামে প্রবাহ: শুরু (ডানে) &rarr; মাঝে &rarr; শেষ (বামে)</span>
+      </div>
+
+      <!-- কার্ড গ্রিড ভিউ -->
+      <div id="cardsContainer" class="horof-grid"></div>
+
+      <!-- সম্পূর্ণ টেবিল ভিউ -->
+      <div id="tableContainer" class="table-wrapper hidden">
+        <table class="horof-table">
+          <thead>
+            <tr>
+              <th>ক্রমিক</th>
+              <th>হরফের নাম</th>
+              <th class="td-center">সংযুক্তি</th>
+              <th class="td-center">শব্দের শেষে</th>
+              <th class="td-center">শব্দের মাঝে</th>
+              <th class="td-center">শব্দের শুরুতে</th>
+              <th class="td-center">একক</th>
+              <th class="td-right">শব্দের উদাহরণ</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- খালি অবস্থা -->
+      <div id="emptyState" class="empty-state hidden">
+        <h3>কোনো আরবি হরফ পাওয়া যায়নি</h3>
+        <p>অন্য কোনো হরফের নাম (যেমন: শিন, ক্বাফ, মিম) লিখে খুঁজুন অথবা ফিল্টার রিসেট করুন।</p>
+        <button id="resetBtn" class="btn-primary">সব ফিল্টার রিসেট করুন</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ======================================================================
+       শব্দের উদাহরণ মডাল
+       ====================================================================== -->
+  <div id="letterModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span id="modalNum" class="modal-num">১</span>
+          <div>
+            <h3 id="modalTitle" class="modal-title">আলিফ</h3>
+            <span id="modalSubtitle" class="modal-subtitle">পরবর্তী হরফে যুক্ত হয়: না</span>
+          </div>
+        </div>
+        <button id="closeModalBtn" class="modal-close" aria-label="মডাল বন্ধ করুন">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div>
+          <div class="modal-section-label">অবস্থানভেদে রূপ (একক &bull; শুরুতে &bull; মাঝে &bull; শেষে)</div>
+          <div class="modal-forms-grid">
+            <div class="modal-form-box">
+              <div id="mStandalone" class="modal-form-glyph">ا</div>
+              <div class="modal-form-caption">একক</div>
+            </div>
+            <div class="modal-form-box f-start">
+              <div id="mStart" class="modal-form-glyph">ا</div>
+              <div class="modal-form-caption">শব্দের শুরুতে</div>
+            </div>
+            <div class="modal-form-box f-mid">
+              <div id="mMiddle" class="modal-form-glyph">ـا</div>
+              <div class="modal-form-caption">শব্দের মাঝে</div>
+            </div>
+            <div class="modal-form-box f-end">
+              <div id="mEnd" class="modal-form-glyph">ـا</div>
+              <div class="modal-form-caption">শব্দের শেষে</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="modal-section-label">বাস্তব আরবি শব্দে ব্যবহার</div>
+          <div id="modalWordsList" class="word-examples-list"></div>
+        </div>
+
+        <div id="modalNote" class="modal-note"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       ফুটার
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>২৯টি আরবি হরফ</strong> &mdash; বাংলায় <em>Noto Sans Bengali</em> ও আরবিতে <em>Scheherazade New</em> ফন্টে নির্মিত</span>
+      <span>শব্দের উদাহরণ দেখতে যেকোনো কার্ড বা সারিতে ক্লিক করুন।</span>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       জাভাস্ক্রিপ্ট অ্যাপ্লিকেশন লজিক
+       ====================================================================== -->
+  <script>
+    // বাংলা সংখ্যা রূপান্তরকারী হেল্পার
+    const BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+    function toBanglaNumber(num) {
+      return String(num).replace(/\d/g, d => BN_DIGITS[Number(d)]);
+    }
+
+    // ২৯টি আরবি হরফের পূর্ণ তথ্য (কায়দার ক্রমানুসারে ২৮ নম্বর হামজা)
+    const HOROF_DATA = [
+      {
+        id: 1, name: "আলিফ", standalone: "ا", initial: "ا", medial: "ـا", final: "ـا",
+        connects: "না", category: "non-connecting",
+        note: "আলিফ পরবর্তী হরফের সাথে যুক্ত হয় না। এটি ডানের হরফের সাথে যুক্ত হতে পারে (ـا), কিন্তু বামের হরফের সাথে যুক্ত হয় না।",
+        examples: [
+          { pos: "শব্দের শুরুতে", word: "أَسَد", translit: "আসাদ", meaning: "সিংহ" },
+          { pos: "শব্দের মাঝে", word: "كِتَاب", translit: "কিতাব", meaning: "বই" },
+          { pos: "শব্দের শেষে", word: "عَصَا", translit: "আসা", meaning: "লাঠি" }
+        ]
+      },
+      {
+        id: 2, name: "বা", standalone: "ب", initial: "بـ", medial: "ـبـ", final: "ـب",
+        connects: "হ্যাঁ", category: "connecting",
+        note: "বা-এর নিচে একটি নোকতা থাকে। শব্দের শুরু ও মাঝে এর পেয়ালা সংক্ষিপ্ত হয়ে একটি দাঁতের রূপ নেয়, কিন্তু নোকতা নিচেই থাকে।",
+        examples: [
+          { pos: "শব্দের শুরুতে", word: "بَيْت", translit: "বাইত", meaning: "ঘর" },
+          { pos: "শব্দের মাঝে", word: "جَبَل", translit: "জাবাল", meaning: "পাহাড়" },
+          { pos: "শব্দের শেষে", word: "قَلْب", translit: "ক্বলব", meaning: "হৃদয়" }
+        ]
+      },
+      {
+        id: 3, name: "তা", standalone: "ت", initial: "تـ", medial: "ـتـ", final: "ـت",
+        connects: "হ্যাঁ", category: "connecting",
+        note: "তা-এর মূল কাঠামো বা ও ছা-এর মতো, তবে এর উপরে দুটি নোকতা থাকে।",
+        examples: [
+          { pos: "শব্দের শুরুতে", word: "تَمْر", translit: "তামর", meaning: "খেজুর" },
+          { pos: "শব্দের মাঝে", word: "مَكْتَب", translit: "মাকতাব", meaning: "ডেস্ক / দপ্তর" },
+          { pos: "শব্দের শেষে", word: "بِنْت", translit: "বিনত", meaning: "কন্যা" }
+        ]
+      },
+      {
+        id: 4, name: "ছা", standalone: "ث", initial: "ثـ", medial: "ـثـ", final: "ـث",
+        connects: "হ্যাঁ", category: "connecting",
+        note: "ছা উচ্চারণে নরম 'স/থ' ধ্বনি দেয় এবং এর দাঁত বা পেয়ালার উপরে তিনটি নোকতা থাকে।",
+        examples: [
+          { pos: "শব্দের শুরুতে", word: "ثَوْب", translit: "ছাওব", meaning: "পোশাক" },
+          { pos: "শব্দের মাঝে", word: "مَثَل", translit: "মাছাল", meaning: "উদাহরণ / প্রবাদ" },
+          { pos: "শব্দের শেষে", word: "بَحْث", translit: "বাহছ", meaning: "গবেষণা" }
+        ]
+      },
+      {
+        id: 5, name: "জিম", standalone: "ج", initial: "جـ", medial: "ـجـ", final: "ـج",
+        connects: "হ্যাঁ", category: "connecting",
+        note: "জিম-এর শুরু ও মাঝের রূপে নিচে একটি নোকতা থাকে; শব্দের শেষে এর গভীর বাঁকানো অংশ ফিরে আসে।",
+        examples: [
+          { pos: "শব্দের শুরুতে", word: "جَمَل", translit: "জামাল", meaning: "উট" },
+          { pos: "শব্দের মাঝে", word: "شَجَرَة", translit: "শাজারাহ", meaning: "গাছ" },
+          { pos: "শব্দের শেষে", word: "ثَلْج", translit: "ছালজ", meaning: "বরফ" }
+        ]
+      },
+      {
+        id: 6, name: "হা (হালকি)", standalone: "ح", initial: "حـ", medial: "ـحـ", final: "ـح",
+        connects: "হ্যাঁ", category: "connecting",
+        note: "হা-এর আকৃতি জিম ও খ-এর অনুরূপ, তবে এতে কোনো নোকতা থাকে না।",
+        examples: [
+          { pos: "শব্দের শুরুতে", word: "حَبْل", translit: "হাবল", meaning: "রশি" },
+          { pos: "শব্দের মাঝে", word: "بَحْر", translit: "বাহর", meaning: "সমুদ্র" },
+          { pos: "শব্দের শেষে", word: "مِفْتَاح", translit: "মিফতাহ", meaning: "চাবি" }
+        ]
+      },
+      {
+        id: 7, name: "খ", standalone: "خ", initial: "خـ", medial: "ـخـ", final: "ـخ",
+        connects: "হ্যাঁ", category: "connecting",
+        note: "খ-এর মূল কাঠামো জিম ও হা-এর মতো এবং প্রতিটি অবস্থানে এর মাথায় একটি নোকতা থাকে।",
+        examples: [
+          { pos: "শব্দের শুরুতে", word: "خُبْز", translit: "খুবয", meaning: "রুটি" },
+          { pos: "শব্দের মাঝে", word: "نَخْل", translit: "নাখল", meaning: "খেজুর গাছ" },
+          { pos: "শব্দের শেষে", word: "مَطْبَخ", translit: "মাতবাখ", meaning: "রান্নাঘর" }
+        ]
+      },
+      {
+        id: 8, name: "দাল", standalone: "د", initial: "د", medial: "ـد", final: "ـد",
+        connects: "না", category: "non-connecting",
+        note: "দাল ৬টি নন-কানেক্টিং হরফের একটি। এটি ডান দিক থেকে যুক্ত হয় (ـد) কিন্তু বামে যুক্ত হয় না।",
+        examples: [
+          { pos: "শব্দের শুরুতে", word: "دَرْس", translit: "দারস", meaning: "পাঠ" },
+          { pos: "শব্দের মাঝে", word: "مَدْرَسَة", translit: "মাদরাসাহ", meaning: "বিদ্যালয়" },
+          { pos: "শব্দের শেষে", word: "يَد", translit: "ইয়াদ", meaning: "হাত" }
+        ]
+      },
+      {
+        id: 9, name: "যাল", standalone: "ذ", initial: "ذ", medial: "ـذ", final: "ـذ",
+        connects: "না", category: "non-connecting",
+        note: "যাল যুক্ত হওয়ার ক্ষেত্রে দালের মতোই আচরণ করে এবং এর উপরে একটি নোকতা থাকে।",
+        examples: [
+          { pos: "শব্দের শুরুতে", word: "ذَهَب", translit: "যাহাব", meaning: "স্বর্ণ" },
+          { pos: "শব্দের মাঝে", word: "أُذُن", translit: "উযুন", meaning: "কান" },
+          { pos: "শব্দের শেষে", word: "تِلْمِيذ", translit: "তিলমীয", meaning: "ছাত্র" }
+        ]
+      },
+      {
+        id: 10, name: "রা", standalone: "ر", initial: "ر", medial: "ـر", final: "ـر",
+        connects: "না", category: "non-connecting",
+        note: "রা পরবর্তী হরফে যুক্ত হয় না। যুক্ত হওয়া হরফের পরে এলে এটি নিচের দিকে নেমে ـر রূপ নেয়।",
+        examples: [
+          { pos: "শব্দের শুরুতে", word: "رَجُل", translit: "রাজুল", meaning: "পুরুষ" },
+          { pos: "শব্দের মাঝে", word: "كُرْسِي", translit: "কুরসী", meaning: "চেয়ার" },
+          { pos: "শব্দের শেষে", word: "قَمَر", translit: "ক্বামার", meaning: "চাঁদ" }
+        ]
+      },
+      {
+        id: 11, name: "যা", standalone: "ز", initial: "ز", medial: "ـز", final: "ـز",
+        connects: "না", category: "non-connecting",
+        note: "যা আকৃতি ও যুক্ত না হওয়ার নিয়মে রা-এর মতো, তবে এর উপরে একটি নোকতা থাকে।",
+        examples: [
+          { pos: "শব্দের শুরুতে", word: "زَهْرَة", translit: "যাহরাহ", meaning: "ফুল" },
+          { pos: "শব্দের মাঝে", word: "مِيزَان", translit: "মীযান", meaning: "দাঁড়িপাল্লা" },
+          { pos: "শব্দের শেষে", word: "خُبْز", translit: "খুবয", meaning: "রুটি" }
+        ]
+      },
+      {
+        id: 12, name: "সিন", standalone: "س", initial: "سـ", medial: "ـسـ", final: "ـس",
+        connects: "হ্যাঁ", category: "connecting",
+        note: "সিন-এর তিনটি ছোট দাঁত থাকে। শুরু ও মাঝে এর নিচের পেয়ালা সংক্ষিপ্ত থাকে এবং শেষে পূর্ণ রূপে ফিরে আসে।",
+        examples: [
+          { pos: "শব্দের শুরুতে", word: "سَمَك", translit: "সামাক", meaning: "মাছ" },
+          { pos: "শব্দের মাঝে", word: "مَسْجِد", translit: "মাসজিদ", meaning: "মসজিদ" },
+          { pos: "শব্দের শেষে", word: "شَمْس", translit: "শামস", meaning: "সূর্য" }
+        ]
+      },
+      {
+        id: 13, name: "শিন", standalone: "ش", initial: "شـ", medial: "ـشـ", final: "ـش",
+        connects: "হ্যাঁ", category: "connecting",
+        note: "শিন সিন-এর মতোই তিনটি দাঁত বিশিষ্ট, তবে এর উপরে তিনটি নোকতা থাকে।",
+        examples: [
+          { pos: "শব্দের শুরুতে", word: "شَمْس", translit: "শামস", meaning: "সূর্য" },
+          { pos: "শব্দের মাঝে", word: "عُشْب", translit: "উশব", meaning: "ঘাস" },
+          { pos: "শব্দের শেষে", word: "عُشّ", translit: "উশশ", meaning: "পাখির বাসা" }
+        ]
+      },
+      {
+        id: 14, name: "স্বাদ", standalone: "ص", initial: "صـ", medial: "ـصـ", final: "ـص",
+        connects: "হ্যাঁ", category: "connecting",
+        note: "স্বাদ-এর একটি বদ্ধ ডিম্বাকৃতি অংশ ও সংযোগের জন্য একটি ছোট দাঁত থাকে।",
+        examples: [
+          { pos: "শব্দের শুরুতে", word: "صَبْر", translit: "স্ববর", meaning: "ধৈর্য" },
+          { pos: "শব্দের মাঝে", word: "فَصْل", translit: "ফাসল", meaning: "ঋতু / শ্রেণিকক্ষ" },
+          { pos: "শব্দের শেষে", word: "قَمِيص", translit: "ক্বামীস", meaning: "জামা" }
+        ]
+      },
+      {
+        id: 15, name: "দ্বাদ", standalone: "ض", initial: "ضـ", medial: "ـضـ", final: "ـض",
+        connects: "হ্যাঁ", category: "connecting",
+        note: "দ্বাদ-এর আকৃতি স্বাদ-এর মতোই, তবে এর বদ্ধ অংশের উপরে একটি নোকতা থাকে।",
+        examples: [
+          { pos: "শব্দের শুরুতে", word: "ضَوْء", translit: "দ্বাউ", meaning: "আলো" },
+          { pos: "শব্দের মাঝে", word: "أَخْضَر", translit: "আখদ্বার", meaning: "সবুজ" },
+          { pos: "শব্দের শেষে", word: "أَرْض", translit: "আরদ্ব", meaning: "ভূমি / পৃথিবী" }
+        ]
+      },
+      {
+        id: 16, name: "ত্বা", standalone: "ط", initial: "طـ", medial: "ـطـ", final: "ـط",
+        connects: "হ্যাঁ", category: "connecting",
+        note: "ত্বা সব অবস্থানেই তার বদ্ধ লুপ ও খাড়া আলিফের মতো দণ্ড বজায় রাখে।",
+        examples: [
+          { pos: "শব্দের শুরুতে", word: "طَيْر", translit: "ত্বাইর", meaning: "পাখি" },
+          { pos: "শব্দের মাঝে", word: "مَطَر", translit: "মাতার", meaning: "বৃষ্টি" },
+          { pos: "শব্দের শেষে", word: "خَطّ", translit: "খাত্ত", meaning: "রেখা / লিপি" }
+        ]
+      },
+      {
+        id: 17, name: "য্বা", standalone: "ظ", initial: "ظـ", medial: "ـظـ", final: "ـظ",
+        connects: "হ্যাঁ", category: "connecting",
+        note: "য্বা সব অবস্থানে ত্বা-এর মতোই থাকে, শুধু এর খাড়া দণ্ডের ডান পাশে একটি নোকতা থাকে।",
+        examples: [
+          { pos: "শব্দের শুরুতে", word: "ظِلّ", translit: "য্বিল্ল", meaning: "ছায়া" },
+          { pos: "শব্দের মাঝে", word: "نَظَر", translit: "নাযার", meaning: "দৃষ্টি" },
+          { pos: "শব্দের শেষে", word: "حِفْظ", translit: "হিফয্ব", meaning: "সংরক্ষণ / মুখস্থ" }
+        ]
+      },
+      {
+        id: 18, name: "আইন", standalone: "ع", initial: "عـ", medial: "ـعـ", final: "ـع",
+        connects: "হ্যাঁ", category: "connecting",
+        note: "আইন শব্দের শুরুতে খোলা বাঁক (عـ) হিসেবে থাকে এবং মাঝে (ـعـ) ও শেষে (ـع) বদ্ধ লুপে রূপ নেয়।",
+        examples: [
+          { pos: "শব্দের শুরুতে", word: "عَيْن", translit: "আইন", meaning: "চোখ / ঝরনা" },
+          { pos: "শব্দের মাঝে", word: "مُعَلِّم", translit: "মুয়াল্লিম", meaning: "শিক্ষক" },
+          { pos: "শব্দের শেষে", word: "رَبِيع", translit: "রাবী", meaning: "বসন্ত" }
+        ]
+      },
+      {
+        id: 19, name: "গাইন", standalone: "غ", initial: "غـ", medial: "ـغـ", final: "ـغ",
+        connects: "হ্যাঁ", category: "connecting",
+        note: "গাইন সব অবস্থানে আইন-এর মতোই আকৃতি বদলায়, তবে এর উপরে একটি নোকতা থাকে।",
+        examples: [
+          { pos: "শব্দের শুরুতে", word: "غَيْم", translit: "গাইম", meaning: "মেঘ" },
+          { pos: "শব্দের মাঝে", word: "صَغِير", translit: "স্বগীর", meaning: "ছোট" },
+          { pos: "শব্দের শেষে", word: "فَرَاغ", translit: "ফারাগ", meaning: "অবসর / খালি জায়গা" }
+        ]
+      },
+      {
+        id: 20, name: "ফা", standalone: "ف", initial: "فـ", medial: "ـفـ", final: "ـف",
+        connects: "হ্যাঁ", category: "connecting",
+        note: "ফা-এর গোলাকার লুপের উপরে একটি নোকতা থাকে এবং একক বা শেষ অবস্থানে এর অনুভূমিক লেজ থাকে।",
+        examples: [
+          { pos: "শব্দের শুরুতে", word: "فَم", translit: "ফাম", meaning: "মুখ" },
+          { pos: "শব্দের মাঝে", word: "سَفِينَة", translit: "সাফীনাহ", meaning: "জাহাজ" },
+          { pos: "শব্দের শেষে", word: "سَيْف", translit: "সাইফ", meaning: "তলোয়ার" }
+        ]
+      },
+      {
+        id: 21, name: "ক্বাফ", standalone: "ق", initial: "قـ", medial: "ـقـ", final: "ـق",
+        connects: "হ্যাঁ", category: "connecting",
+        note: "শুরু ও মাঝে ক্বাফ দুই নোকতাযুক্ত ফা-এর মতো দেখায়; শেষে (ـق) এর গভীর গোলাকার পেয়ালা ফিরে আসে।",
+        examples: [
+          { pos: "শব্দের শুরুতে", word: "قَلَم", translit: "ক্বালাম", meaning: "কলম" },
+          { pos: "শব্দের মাঝে", word: "بَقَرَة", translit: "বাক্বারাহ", meaning: "গরু" },
+          { pos: "শব্দের শেষে", word: "طَرِيق", translit: "ত্বারীক্ব", meaning: "রাস্তা / পথ" }
+        ]
+      },
+      {
+        id: 22, name: "কাফ", standalone: "ك", initial: "كـ", medial: "ـكـ", final: "ـك",
+        connects: "হ্যাঁ", category: "connecting",
+        note: "কাফ শুরুতে (كـ) ও মাঝে (ـكـ) কৌণিক রূপ ধারণ করে এবং শেষে (ـك) মূল গঠনে ফিরে আসে।",
+        examples: [
+          { pos: "শব্দের শুরুতে", word: "كَلْب", translit: "কালব", meaning: "কুকুর" },
+          { pos: "শব্দের মাঝে", word: "مَكْتَبَة", translit: "মাকতাবাহ", meaning: "গ্রন্থাগার" },
+          { pos: "শব্দের শেষে", word: "مَلِك", translit: "মালিক", meaning: "রাজা" }
+        ]
+      },
+      {
+        id: 23, name: "লাম", standalone: "ل", initial: "لـ", medial: "ـلـ", final: "ـل",
+        connects: "হ্যাঁ", category: "connecting",
+        note: "আলিফের বিপরীতে লাম উভয় দিকেই যুক্ত হয়! শব্দের মাঝে ـلـ আগের ও পরের হরফের সাথে সংযোগ রাখে।",
+        examples: [
+          { pos: "শব্দের শুরুতে", word: "لَيْل", translit: "লাইল", meaning: "রাত" },
+          { pos: "শব্দের মাঝে", word: "قَلَم", translit: "ক্বালাম", meaning: "কলম" },
+          { pos: "শব্দের শেষে", word: "جَبَل", translit: "জাবাল", meaning: "পাহাড়" }
+        ]
+      },
+      {
+        id: 24, name: "মিম", standalone: "م", initial: "مـ", medial: "ـمـ", final: "ـم",
+        connects: "হ্যাঁ", category: "connecting",
+        note: "মিম শুরু ও মাঝে ছোট বৃত্তাকার রূপে থাকে এবং শেষে নিচের দিকে খাড়া লেজ নামিয়ে দেয়।",
+        examples: [
+          { pos: "শব্দের শুরুতে", word: "مَاء", translit: "মা", meaning: "পানি" },
+          { pos: "শব্দের মাঝে", word: "قَمَر", translit: "ক্বামার", meaning: "চাঁদ" },
+          { pos: "শব্দের শেষে", word: "عِلْم", translit: "ইলম", meaning: "জ্ঞান" }
+        ]
+      },
+      {
+        id: 25, name: "নুন", standalone: "ن", initial: "نـ", medial: "ـنـ", final: "ـن",
+        connects: "হ্যাঁ", category: "connecting",
+        note: "শুরু (نـ) ও মাঝে (ـنـ) নুনের উপরে একটি নোকতা থাকে; শেষে (ـن) এর গভীর বাঁকানো পেয়ালা স্পষ্ট হয়।",
+        examples: [
+          { pos: "শব্দের শুরুতে", word: "نَجْم", translit: "নাজম", meaning: "তারা" },
+          { pos: "শব্দের মাঝে", word: "بِنْت", translit: "বিনত", meaning: "কন্যা" },
+          { pos: "শব্দের শেষে", word: "عَيْن", translit: "আইন", meaning: "চোখ" }
+        ]
+      },
+      {
+        id: 26, name: "ওয়াও", standalone: "و", initial: "و", medial: "ـو", final: "ـو",
+        connects: "না", category: "non-connecting",
+        note: "ওয়াও ৬টি নন-কানেক্টিং হরফের একটি। এটি ডান দিক থেকে যুক্ত হয় (ـو) কিন্তু নিজের পরে সংযোগ ছিন্ন করে।",
+        examples: [
+          { pos: "শব্দের শুরুতে", word: "وَرْد", translit: "ওয়ারদ", meaning: "গোলাপ" },
+          { pos: "শব্দের মাঝে", word: "نُور", translit: "নূর", meaning: "আলো" },
+          { pos: "শব্দের শেষে", word: "دَلْو", translit: "দালউ", meaning: "বালতি" }
+        ]
+      },
+      {
+        id: 27, name: "হা (হালকা)", standalone: "ه", initial: "هـ", medial: "ـهـ", final: "ـه",
+        connects: "হ্যাঁ", category: "connecting",
+        note: "হালকা হা অবস্থানভেদে রূপ বদলায়: শুরুতে (هـ) জোড়া লুপ, মাঝে (ـهـ) বিশেষ বাঁক এবং শেষে (ـه) পতাকার মতো রূপ নেয়।",
+        examples: [
+          { pos: "শব্দের শুরুতে", word: "هِلَال", translit: "হিলাল", meaning: "নতুন চাঁদ" },
+          { pos: "শব্দের মাঝে", word: "نَهْر", translit: "নাহর", meaning: "নদী" },
+          { pos: "শব্দের শেষে", word: "وَجْه", translit: "ওয়াজহ", meaning: "মুখমণ্ডল" }
+        ]
+      },
+      {
+        id: 28, name: "হামজা", standalone: "ء", initial: "ء / أ / إ", medial: "ـئـ / ـؤـ", final: "ء / ـئ / ـؤ",
+        connects: "বাহক অনুযায়ী", category: "hamza",
+        note: "কায়দায় এটি ২৮তম হরফ হিসেবে গণ্য। হামজা স্বাধীনভাবে (ء) বসতে পারে অথবা হরকত অনুযায়ী আলিফ, ওয়াও বা ইয়ার বাহকে বসে।",
+        examples: [
+          { pos: "শব্দের শুরুতে", word: "أُمّ / إِبْرَة", translit: "উম্ম / ইবরাহ", meaning: "মা / সুঁই" },
+          { pos: "শব্দের মাঝে", word: "بِئْر / سُؤَال", translit: "বির / সুয়াল", meaning: "কূপ / প্রশ্ন" },
+          { pos: "শব্দের শেষে", word: "سَمَاء / شَاطِئ", translit: "সামা / শাতি", meaning: "আকাশ / সৈকত" }
+        ]
+      },
+      {
+        id: 29, name: "ইয়া", standalone: "ي", initial: "يـ", medial: "ـيـ", final: "ـي",
+        connects: "হ্যাঁ", category: "connecting",
+        note: "ইয়া-এর নিচে সব অবস্থানে দুটি নোকতা থাকে। শুরু (يـ) ও মাঝে (ـيـ) দাঁত হিসেবে যুক্ত হয় এবং শেষে (ـي) নিচে বাঁকে।",
+        examples: [
+          { pos: "শব্দের শুরুতে", word: "يَد", translit: "ইয়াদ", meaning: "হাত" },
+          { pos: "শব্দের মাঝে", word: "بَيْت", translit: "বাইত", meaning: "ঘর" },
+          { pos: "শব্দের শেষে", word: "كُرْسِي", translit: "কুরসী", meaning: "চেয়ার" }
+        ]
+      }
+    ];
+
+    // অ্যাপ্লিকেশন স্টেট
+    const appState = {
+      search: "",
+      filter: "all",
+      view: "grid",
+      fontSize: 38
+    };
+
+    // DOM উপাদানসমূহ
+    const cardsContainer = document.getElementById("cardsContainer");
+    const tableContainer = document.getElementById("tableContainer");
+    const tableBody = document.getElementById("tableBody");
+    const emptyState = document.getElementById("emptyState");
+    const resultsCount = document.getElementById("resultsCount");
+    const searchInput = document.getElementById("searchInput");
+    const fontSizeSlider = document.getElementById("fontSizeSlider");
+    const fontSizeValue = document.getElementById("fontSizeValue");
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const gridViewBtn = document.getElementById("gridViewBtn");
+    const tableViewBtn = document.getElementById("tableViewBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const letterModal = document.getElementById("letterModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+
+    // থিম টগল
+    const themeToggle = document.getElementById("themeToggle");
+    const sunIcon = document.getElementById("sunIcon");
+    const moonIcon = document.getElementById("moonIcon");
+
+    function syncThemeIcons() {
+      const isDark = document.documentElement.classList.contains("dark");
+      sunIcon.classList.toggle("hidden", !isDark);
+      moonIcon.classList.toggle("hidden", isDark);
+    }
+
+    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      document.documentElement.classList.add("dark");
+    }
+    syncThemeIcons();
+
+    themeToggle.addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+      syncThemeIcons();
+    });
+
+    // সংযুক্তি ব্যাজ HTML
+    function buildConnectBadge(connects) {
+      if (connects === "হ্যাঁ") {
+        return `<span class="connect-badge connect-yes"><span class="badge-dot"></span>যুক্ত হয়: হ্যাঁ</span>`;
+      }
+      if (connects === "না") {
+        return `<span class="connect-badge connect-no"><span class="badge-dot"></span>যুক্ত হয়: না</span>`;
+      }
+      return `<span class="connect-badge connect-carrier"><span class="badge-dot"></span>বাহক অনুযায়ী</span>`;
+    }
+
+    // তালিকা ফিল্টার করা
+    function getFilteredList() {
+      const q = appState.search.trim().toLowerCase();
+      return HOROF_DATA.filter(item => {
+        const matchCat = appState.filter === "all" || item.category === appState.filter;
+        const matchQuery =
+          !q ||
+          item.name.toLowerCase().includes(q) ||
+          String(item.id) === q ||
+          toBanglaNumber(item.id) === q ||
+          item.standalone.includes(q);
+        return matchCat && matchQuery;
+      });
+    }
+
+    // কার্ড ও টেবিল রেন্ডার
+    function render() {
+      const list = getFilteredList();
+      resultsCount.textContent = `মোট ২৯টি আরবি হরফের মধ্যে ${toBanglaNumber(list.length)}টি দেখানো হচ্ছে`;
+
+      if (list.length === 0) {
+        cardsContainer.classList.add("hidden");
+        tableContainer.classList.add("hidden");
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      if (appState.view === "grid") {
+        cardsContainer.classList.remove("hidden");
+        tableContainer.classList.add("hidden");
+      } else {
+        cardsContainer.classList.add("hidden");
+        tableContainer.classList.remove("hidden");
+      }
+
+      // কার্ড রেন্ডার
+      cardsContainer.innerHTML = list.map(item => {
+        const extraCardClass =
+          item.category === "non-connecting" ? "non-connecting" :
+          item.category === "hamza" ? "hamza-card" : "";
+        const hamzaClass = item.category === "hamza" ? "hamza-small" : "";
+
+        return `
+          <article class="letter-card ${extraCardClass}" onclick="openModal(${item.id})">
+            <div class="card-header">
+              <div>
+                <div class="letter-id-row">
+                  <span class="letter-num">${toBanglaNumber(item.id)}</span>
+                  <h3 class="letter-name">${item.name}</h3>
+                </div>
+                ${buildConnectBadge(item.connects)}
+              </div>
+              <div class="standalone-box">
+                <div class="standalone-glyph">${item.standalone}</div>
+                <div class="standalone-label">একক</div>
+              </div>
+            </div>
+
+            <div class="positions-section">
+              <div class="positions-labels">
+                <span>শব্দের শেষে</span>
+                <span>শব্দের মাঝে</span>
+                <span class="start-lbl">শব্দের শুরুতে</span>
+              </div>
+              <div class="positions-boxes">
+                <div class="pos-cell pos-start ${hamzaClass}">${item.initial}</div>
+                <div class="pos-cell pos-middle ${hamzaClass}">${item.medial}</div>
+                <div class="pos-cell pos-end ${hamzaClass}">${item.final}</div>
+              </div>
+            </div>
+
+            <div class="card-footer">
+              <span class="sample-preview">
+                উদাহরণ: <span class="sample-ar">${item.examples[0].word}</span>
+              </span>
+              <span class="inspect-link">শব্দ দেখুন &rarr;</span>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      // টেবিল রেন্ডার
+      tableBody.innerHTML = list.map(item => {
+        const hamzaClass = item.category === "hamza" ? "hamza-small" : "";
+        return `
+          <tr onclick="openModal(${item.id})">
+            <td><strong>${toBanglaNumber(item.id)}</strong></td>
+            <td><strong>${item.name}</strong></td>
+            <td class="td-center">${buildConnectBadge(item.connects)}</td>
+            <td class="td-center col-end-tint"><span class="table-glyph ${hamzaClass}">${item.final}</span></td>
+            <td class="td-center"><span class="table-glyph ${hamzaClass}">${item.medial}</span></td>
+            <td class="td-center col-start-tint"><span class="table-glyph ${hamzaClass}">${item.initial}</span></td>
+            <td class="td-center"><span class="table-glyph">${item.standalone}</span></td>
+            <td class="td-right"><button class="table-inspect-btn">বিস্তারিত</button></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // মডাল লজিক
+    window.openModal = function(id) {
+      const item = HOROF_DATA.find(h => h.id === id);
+      if (!item) return;
+
+      document.getElementById("modalNum").textContent = toBanglaNumber(item.id);
+      document.getElementById("modalTitle").textContent = item.name;
+      document.getElementById("modalSubtitle").textContent = `পরবর্তী হরফে যুক্ত হয়: ${item.connects}`;
+
+      const mStandalone = document.getElementById("mStandalone");
+      const mStart = document.getElementById("mStart");
+      const mMiddle = document.getElementById("mMiddle");
+      const mEnd = document.getElementById("mEnd");
+
+      mStandalone.textContent = item.standalone;
+      mStart.textContent = item.initial;
+      mMiddle.textContent = item.medial;
+      mEnd.textContent = item.final;
+
+      const isHamza = item.category === "hamza";
+      [mStart, mMiddle, mEnd].forEach(el => {
+        el.classList.toggle("hamza-small", isHamza);
+      });
+
+      document.getElementById("modalWordsList").innerHTML = item.examples.map(ex => `
+        <div class="word-row">
+          <div>
+            <span class="word-pos-tag">${ex.pos}</span>
+            <span class="word-translit">${ex.translit}</span>
+            <span class="word-meaning">&mdash; ${ex.meaning}</span>
+          </div>
+          <div class="word-arabic">${ex.word}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("modalNote").innerHTML = `<strong>যুক্ত হওয়ার টিপস:</strong> ${item.note}`;
+
+      letterModal.classList.remove("hidden");
+    };
+
+    function closeModal() {
+      letterModal.classList.add("hidden");
+    }
+
+    closeModalBtn.addEventListener("click", closeModal);
+    letterModal.addEventListener("click", e => {
+      if (e.target === letterModal) closeModal();
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && !letterModal.classList.contains("hidden")) {
+        closeModal();
+      }
+    });
+
+    // কন্ট্রোল ইভেন্ট লিসেনার
+    searchInput.addEventListener("input", e => {
+      appState.search = e.target.value;
+      render();
+    });
+
+    fontSizeSlider.addEventListener("input", e => {
+      appState.fontSize = Number(e.target.value);
+      fontSizeValue.textContent = `${toBanglaNumber(appState.fontSize)}px`;
+      document.documentElement.style.setProperty("--arabic-size", `${appState.fontSize}px`);
+    });
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        appState.filter = btn.dataset.filter;
+        render();
+      });
+    });
+
+    gridViewBtn.addEventListener("click", () => {
+      appState.view = "grid";
+      gridViewBtn.classList.add("active");
+      tableViewBtn.classList.remove("active");
+      render();
+    });
+
+    tableViewBtn.addEventListener("click", () => {
+      appState.view = "table";
+      tableViewBtn.classList.add("active");
+      gridViewBtn.classList.remove("active");
+      render();
+    });
+
+    resetBtn.addEventListener("click", () => {
+      appState.search = "";
+      appState.filter = "all";
+      searchInput.value = "";
+      filterBtns[0].click();
+    });
+
+    // প্রাথমিক রেন্ডার
+    fontSizeValue.textContent = `${toBanglaNumber(appState.fontSize)}px`;
+    render();
+  </script>
+</body>
+</html>
